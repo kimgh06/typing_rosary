@@ -1,4 +1,5 @@
 import { getTodayMysterySet, rosaryContent } from "../content/rosaryContent";
+import { traditionalMysterySetIds } from "../lib/rosarySelection";
 import type { PracticeRange } from "../lib/rosarySequence";
 
 type PreparationRangeDetailsProps = {
@@ -71,7 +72,8 @@ export function PreparationRangeDetails({
 
   if (range === "fifteen" || range === "twenty") {
     const includedSets = rosaryContent.mysterySets.filter(
-      (candidate) => range === "twenty" || candidate.id !== "luminous",
+      (candidate) =>
+        range === "twenty" || traditionalMysterySetIds.includes(candidate.id),
     );
 
     return (

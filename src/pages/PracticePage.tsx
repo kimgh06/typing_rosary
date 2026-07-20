@@ -6,6 +6,7 @@ import { RosaryProgress } from "../components/RosaryProgress";
 import { TypingLine } from "../components/TypingLine";
 import { rosaryContent } from "../content/rosaryContent";
 import { usePracticeSession } from "../hooks/usePracticeSession";
+import { formatDuration } from "../lib/format";
 import { buildPracticeSequence, parsePracticeSelection } from "../lib/rosarySequence";
 import { getTypingGuide } from "../lib/typing";
 
@@ -232,13 +233,4 @@ function getPositionLabel(
   }
 
   return `${unit.mysterySetTitleKo} ${unit.decade}단 · ${unit.mysteryTitleKo}`;
-}
-
-function formatDuration(ms: number): string {
-  const totalSeconds = Math.floor(ms / 1_000);
-  const minutes = Math.floor(totalSeconds / 60)
-    .toString()
-    .padStart(2, "0");
-  const seconds = (totalSeconds % 60).toString().padStart(2, "0");
-  return `${minutes}:${seconds}`;
 }

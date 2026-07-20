@@ -26,6 +26,9 @@ export type PracticeSelection = {
 
 export const defaultPrayerId = "pater_noster";
 
+// 전통 15단 묵주기도에 포함되는 신비 (빛의 신비 제외)
+export const traditionalMysterySetIds = ["joyful", "sorrowful", "glorious"];
+
 export type PracticeDecade = {
   readonly id: string;
   readonly mysterySetId: string;
@@ -191,7 +194,7 @@ function getSelectedSets(
       );
     case "fifteen":
       return content.mysterySets.filter((mysterySet) =>
-        ["joyful", "sorrowful", "glorious"].includes(mysterySet.id),
+        traditionalMysterySetIds.includes(mysterySet.id),
       );
     case "twenty":
       return content.mysterySets;

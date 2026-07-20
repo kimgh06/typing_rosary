@@ -1,6 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { clearCompletedSessions, readCompletedSessions } from "../lib/sessionStorage";
+import { formatDuration } from "../lib/format";
+import {
+  COMPLETED_SESSION_LIMIT,
+  clearCompletedSessions,
+  readCompletedSessions,
+} from "../lib/sessionStorage";
 
 export function HistoryPage() {
   const [sessions, setSessions] = useState(() =>
@@ -35,7 +40,9 @@ export function HistoryPage() {
             <p className="step-number">03</p>
             <h2>연습 기록</h2>
           </div>
-          <p>이 브라우저에만 저장되며 최근 30회까지 보관됩니다.</p>
+          <p>
+            이 브라우저에만 저장되며 최근 {COMPLETED_SESSION_LIMIT}회까지 보관됩니다.
+          </p>
         </div>
 
         {sessions.length === 0 ? (
@@ -89,13 +96,4 @@ function formatCompletedAt(iso: string): string {
     minute: "2-digit",
     hour12: false,
   });
-}
-
-function formatDuration(ms: number): string {
-  const totalSeconds = Math.floor(ms / 1_000);
-  const minutes = Math.floor(totalSeconds / 60)
-    .toString()
-    .padStart(2, "0");
-  const seconds = (totalSeconds % 60).toString().padStart(2, "0");
-  return `${minutes}:${seconds}`;
 }

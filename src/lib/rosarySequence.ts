@@ -1,11 +1,15 @@
 import type { Prayer, RosaryContent } from "../content/rosaryContent";
 import {
+  defaultPrayerId,
   getSelectionKey,
   getSelectionLabel,
   type PracticeDecade,
   type PracticeSelection,
   selectPracticeDecades,
 } from "./rosarySelection";
+
+const OPENING_AVE_COUNT = 3;
+const DECADE_AVE_COUNT = 10;
 
 export type {
   PracticeDecade,
@@ -95,11 +99,11 @@ function createOpeningUnits(content: RosaryContent): readonly PracticeUnit[] {
   return [
     { ...apostlesCreed, id: "opening:apostles_creed" },
     { ...paterNoster, id: "opening:pater_noster" },
-    ...Array.from({ length: 3 }, (_value, index) => ({
+    ...Array.from({ length: OPENING_AVE_COUNT }, (_value, index) => ({
       ...createPrayerUnit(aveMaria, "small"),
       id: `opening:ave_maria:${index + 1}`,
       repetition: index + 1,
-      repetitionTotal: 3,
+      repetitionTotal: OPENING_AVE_COUNT,
     })),
     { ...gloriaPatri, id: "opening:gloria_patri" },
     { ...fatimaPrayer, id: "opening:fatima_prayer" },
@@ -148,11 +152,11 @@ function createDecadeUnits(
       ],
     },
     { ...paterNoster, id: `${decade.id}:pater_noster`, ...context },
-    ...Array.from({ length: 10 }, (_value, index) => ({
+    ...Array.from({ length: DECADE_AVE_COUNT }, (_value, index) => ({
       ...createPrayerUnit(aveMaria, "small"),
       id: `${decade.id}:ave_maria:${index + 1}`,
       repetition: index + 1,
-      repetitionTotal: 10,
+      repetitionTotal: DECADE_AVE_COUNT,
       ...context,
     })),
     { ...gloriaPatri, id: `${decade.id}:gloria_patri`, ...context },
@@ -174,7 +178,7 @@ function createSinglePrayerUnit(
   content: RosaryContent,
   prayerId: string | undefined,
 ): PracticeUnit {
-  const prayer = getPrayer(content, prayerId ?? "pater_noster");
+  const prayer = getPrayer(content, prayerId ?? defaultPrayerId);
   return createPrayerUnit(prayer, singlePrayerKinds[prayer.id] ?? "opening");
 }
 

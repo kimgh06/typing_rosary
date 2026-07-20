@@ -3,6 +3,10 @@ import { z } from "zod";
 const activeSessionKey = "typingRosary.activeSession";
 const completedSessionsKey = "typingRosary.completedSessions";
 
+// 진행 위치의 의미가 바뀌는 변경(구절 단위 개편 등) 시 올려서 옛 저장을 무효화한다.
+export const ACTIVE_SESSION_VERSION = 4;
+export const COMPLETED_SESSION_LIMIT = 30;
+
 const practiceSelectionSchema = z.object({
   range: z.enum(["today", "single-mystery", "decade", "fifteen", "twenty", "prayer"]),
   mysterySetId: z.string().optional(),
@@ -11,7 +15,7 @@ const practiceSelectionSchema = z.object({
 });
 
 const activeSessionSchema = z.object({
-  version: z.literal(4),
+  version: z.literal(ACTIVE_SESSION_VERSION),
   selectionKey: z.string(),
   selection: practiceSelectionSchema,
   unitIndex: z.number().int().nonnegative(),
@@ -112,6 +116,6 @@ export function appendCompletedSession(
   const sessions = readCompletedSessions(storage);
   storage.setItem(
     completedSessionsKey,
-    JSON.stringify([session, ...sessions].slice(0, 30)),
+    JSON.stringify([session, ...sessions].slice(0, COMPLETED_SESSION_LIMIT)),
   );
 }

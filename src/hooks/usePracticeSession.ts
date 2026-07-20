@@ -7,11 +7,18 @@ import {
 } from "../lib/practiceSessionState";
 import type { PracticeSequence } from "../lib/rosarySequence";
 import {
+  ACTIVE_SESSION_VERSION,
   appendCompletedSession,
   clearActiveSession,
   writeActiveSession,
 } from "../lib/sessionStorage";
 import { evaluateTyping, filterTypingInput } from "../lib/typing";
+
+const TIMER_TICK_MS = 1_000;
+const MS_PER_MINUTE = 60_000;
+// 입력 초반에는 분당 타수가 수백~수천으로 널뛰므로 워밍업 동안은 표시하지 않는다.
+const CPM_WARMUP_MS = 5_000;
+const SEGMENT_TRANSITION_MS = 150;
 
 export function usePracticeSession(sequence: PracticeSequence) {
   const initial = useMemo(
@@ -34,9 +41,9 @@ export function usePracticeSession(sequence: PracticeSequence) {
   const completedSegments = getCompletedSegmentCount(sequence, unitIndex, segmentIndex);
   const accuracy = getAccuracy(correctKeyCount, mistakeCount);
   const charsPerMinute =
-    activeTypingMs < 5_000
+    activeTypingMs < CPM_WARMUP_MS
       ? undefined
-      : Math.round((correctKeyCount * 60_000) / activeTypingMs);
+      : Math.round((correctKeyCount * MS_PER_MINUTE) / activeTypingMs);
   const nextSegmentInUnit = currentUnit?.segments[segmentIndex + 1];
   const nextUnit = sequence.units[unitIndex + 1];
   const nextPreview =
@@ -52,8 +59,8 @@ export function usePracticeSession(sequence: PracticeSequence) {
     }
 
     const timer = window.setInterval(() => {
-      setActiveTypingMs((current) => current + 1_000);
-    }, 1_000);
+      setActiveTypingMs((current) => current + TIMER_TICK_MS);
+    }, TIMER_TICK_MS);
 
     return () => window.clearInterval(timer);
   }, [status]);
@@ -75,7 +82,7 @@ export function usePracticeSession(sequence: PracticeSequence) {
     }
 
     writeActiveSession(window.localStorage, {
-      version: 4,
+      version: ACTIVE_SESSION_VERSION,
       selectionKey: sequence.key,
       selection: sequence.selection,
       unitIndex,
@@ -122,7 +129,7 @@ export function usePracticeSession(sequence: PracticeSequence) {
       }
 
       setStatus("completed");
-    }, 150);
+    }, SEGMENT_TRANSITION_MS);
 
     return () => window.clearTimeout(transition);
   }, [

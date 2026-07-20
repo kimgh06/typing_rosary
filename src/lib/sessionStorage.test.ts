@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { ActiveSession } from "./sessionStorage";
 import {
+  ACTIVE_SESSION_VERSION,
   appendCompletedSession,
   readActiveSession,
   readCompletedSessions,
@@ -27,7 +28,7 @@ describe("active session storage", () => {
     // Given
     const storage = createStorage();
     const session: ActiveSession = {
-      version: 4,
+      version: ACTIVE_SESSION_VERSION,
       selectionKey: "decade:joyful:joyful_1_annunciation",
       selection: {
         range: "decade" as const,

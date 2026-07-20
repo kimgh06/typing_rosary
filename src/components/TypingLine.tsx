@@ -1,3 +1,6 @@
+// 이 길이를 넘는 구절은 typing-track-long으로 폰트를 줄여 화면을 넘치지 않게 한다.
+const LONG_GUIDE_LENGTH = 60;
+
 type TypingLineProps = {
   guide: string;
   entered: string;
@@ -39,7 +42,9 @@ export function TypingLine({
   });
 
   return (
-    <div className={`typing-track ${guide.length > 60 ? "typing-track-long" : ""}`}>
+    <div
+      className={`typing-track ${guide.length > LONG_GUIDE_LENGTH ? "typing-track-long" : ""}`}
+    >
       <span className="visually-hidden">입력 안내: {guide}</span>
       {words.map(({ characters, key, spaceIndex }) => (
         <span className="typing-word" key={key}>
