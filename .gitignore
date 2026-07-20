@@ -1,0 +1,12 @@
+.codegraph
+node_modules
+dist
+.DS_Store
+.env.local
+coverage
+.runtime
+.omo/
+.omc/
+.playwright/
+.playwright-mcp/
+.env
