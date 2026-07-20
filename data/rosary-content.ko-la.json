@@ -1,0 +1,992 @@
+{
+  "schemaVersion": "0.2.0",
+  "title": {
+    "ko": "라틴어 묵주기도 타자 연습 콘텐츠",
+    "la": "Sanctum Rosarium"
+  },
+  "languagePair": {
+    "source": "la",
+    "translation": "ko-KR"
+  },
+  "textPolicy": {
+    "latin": "Latin prayer texts are stored as app typing source text.",
+    "korean": "Korean texts use official Korean Catholic liturgical/prayer wording where available.",
+    "deploymentNote": "공개 서비스 배포 전 한국어 공식 전례문/기도문에 대한 사용 허락, 출처 표기, 저작권 조건을 한국천주교주교회의 또는 해당 권리자 기준으로 확인해야 한다."
+  },
+  "typingPolicy": {
+    "displayUnit": "phrase",
+    "reason": "큰 글씨 타이핑 화면에서 한 번에 보여 줄 원문을 짧은 구절 단위로 제한한다.",
+    "inputCharacterSet": "latin_alphabet_only",
+    "acceptedKeys": "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz",
+    "acceptedKeyPattern": "^[A-Za-z]$",
+    "spaceHandling": "auto_word_boundary_not_user_input",
+    "punctuationHandling": "display_only_not_typed",
+    "caseSensitive": false,
+    "maxWordsPerSegment": 7,
+    "normalization": {
+      "stripDiacritics": true,
+      "removePunctuation": true,
+      "removeWhitespaceForMatching": true,
+      "ligatures": {
+        "æ": "ae",
+        "Æ": "AE",
+        "œ": "oe",
+        "Œ": "OE"
+      },
+      "latinVariantPolicy": {
+        "iJ": "strict_by_default",
+        "uV": "strict_by_default",
+        "note": "I/J와 U/V 상호 허용은 학습 설정에서 선택 옵션으로 추가한다."
+      }
+    },
+    "keyboard": {
+      "layout": "latin_alphabet_26",
+      "rows": [
+        "QWERTYUIOP",
+        "ASDFGHJKL",
+        "ZXCVBNM"
+      ],
+      "hideNonAlphabetKeys": true
+    }
+  },
+  "sources": [
+    {
+      "id": "cbck-ordo-missae",
+      "label": "한국천주교주교회의 매일미사 미사 통상문",
+      "url": "https://missa.cbck.or.kr/ordomissae",
+      "usedFor": [
+        "ko.niceneConstantinopolitanCreed",
+        "ko.apostlesCreed"
+      ]
+    },
+    {
+      "id": "cbck-prayer-rosary-month",
+      "label": "한국천주교주교회의 매일미사 묵주 기도 성월",
+      "url": "https://missa.cbck.or.kr/Prayer/29",
+      "usedFor": [
+        "ko.hailHolyQueen"
+      ]
+    },
+    {
+      "id": "cbck-prayer-even",
+      "label": "한국천주교주교회의 매일미사 성무일도와 함께 하는 저녁 기도",
+      "url": "https://missa.cbck.or.kr/Prayer-Even",
+      "usedFor": [
+        "ko.rosaryMysteries"
+      ]
+    },
+    {
+      "id": "cbck-prayerbook",
+      "label": "한국천주교주교회의 가톨릭 기도서",
+      "url": "https://cbck.or.kr/catholic/prayer",
+      "usedFor": [
+        "ko.gloriaPatri",
+        "ko.fatimaPrayer"
+      ]
+    },
+    {
+      "id": "goodnews-prayerbook",
+      "label": "서울대교구 굿뉴스 가톨릭 기도서",
+      "url": "https://maria.catholic.or.kr/mi_pr/prayer/prayer.asp?menu=prayer",
+      "usedFor": [
+        "ko.paterNoster",
+        "ko.aveMaria"
+      ]
+    },
+    {
+      "id": "ewtn-latin-prayers",
+      "label": "EWTN Latin Prayers",
+      "url": "https://www.ewtn.com/catholicism/library/latin-prayers-9125",
+      "usedFor": [
+        "la.apostlesCreed",
+        "la.paterNoster",
+        "la.aveMaria",
+        "la.hailHolyQueen"
+      ]
+    },
+    {
+      "id": "adoremus-latin-prayers",
+      "label": "Adoremus Latin Prayers",
+      "url": "https://adoremus.org/2007/12/latin-prayers/",
+      "usedFor": [
+        "la.niceneConstantinopolitanCreed",
+        "la.paterNoster",
+        "la.aveMaria",
+        "la.hailHolyQueen"
+      ]
+    },
+    {
+      "id": "vatican-rosary-mysteries",
+      "label": "The Holy See, The Mysteries of the Rosary",
+      "url": "https://www.vatican.va/special/rosary/documents/misteri_en.html",
+      "usedFor": [
+        "rosaryMysteryStructure",
+        "rosaryMysteryEnglishReference"
+      ]
+    },
+    {
+      "id": "vatican-liturgical-latin",
+      "label": "The Holy See, Latin liturgical booklet",
+      "url": "https://www.vatican.va/news_services/liturgy/libretti/2015/20150412-libretto-messa-armeni.pdf",
+      "usedFor": [
+        "la.gloriaPatri"
+      ]
+    },
+    {
+      "id": "fatima-decade-prayer-latin",
+      "label": "Our Lady of the Rosary of Fatima, Pray the Rosary",
+      "url": "https://www.fatima.org/wp-content/uploads/2017/03/bt016_pray_the_rosary.pdf",
+      "usedFor": [
+        "la.fatimaPrayer",
+        "rosaryOpeningStructure",
+        "rosaryDecadeStructure"
+      ]
+    }
+  ],
+  "prayers": [
+    {
+      "id": "nicene_constantinopolitan_creed",
+      "type": "creed",
+      "title": {
+        "ko": "니케아-콘스탄티노폴리스 신경",
+        "la": "Symbolum Nicaenum-Constantinopolitanum"
+      },
+      "sourceIds": [
+        "cbck-ordo-missae",
+        "adoremus-latin-prayers"
+      ],
+      "sentences": [
+        {
+          "la": "Credo in unum Deum, Patrem omnipotentem, factorem caeli et terrae, visibilium omnium et invisibilium.",
+          "ko": "한 분이신 하느님을 저는 믿나이다. 전능하신 아버지, 하늘과 땅과 유형무형한 만물의 창조주를 믿나이다.",
+          "typing": [
+            "Credo in unum Deum",
+            "Patrem omnipotentem",
+            "factorem caeli et terrae",
+            "visibilium omnium et invisibilium"
+          ]
+        },
+        {
+          "la": "Et in unum Dominum Iesum Christum, Filium Dei unigenitum, et ex Patre natum ante omnia saecula.",
+          "ko": "또한 한 분이신 주 예수 그리스도, 하느님의 외아들 영원으로부터 성부에게서 나신 분을 믿나이다.",
+          "typing": [
+            "Et in unum Dominum",
+            "Iesum Christum",
+            "Filium Dei unigenitum",
+            "et ex Patre natum",
+            "ante omnia saecula"
+          ]
+        },
+        {
+          "la": "Deum de Deo, lumen de lumine, Deum verum de Deo vero, genitum, non factum, consubstantialem Patri: per quem omnia facta sunt.",
+          "ko": "하느님에게서 나신 하느님, 빛에서 나신 빛 참 하느님에게서 나신 참 하느님으로서, 창조되지 않고 나시어 성부와 한 본체로서 만물을 창조하셨음을 믿나이다.",
+          "typing": [
+            "Deum de Deo",
+            "lumen de lumine",
+            "Deum verum de Deo vero",
+            "genitum non factum",
+            "consubstantialem Patri",
+            "per quem omnia facta sunt"
+          ]
+        },
+        {
+          "la": "Qui propter nos homines et propter nostram salutem descendit de caelis.",
+          "ko": "성자께서는 저희 인간을 위하여, 저희 구원을 위하여 하늘에서 내려오셨음을 믿나이다.",
+          "typing": [
+            "Qui propter nos homines",
+            "et propter nostram salutem",
+            "descendit de caelis"
+          ]
+        },
+        {
+          "la": "Et incarnatus est de Spiritu Sancto ex Maria Virgine, et homo factus est.",
+          "ko": "또한 성령으로 인하여 동정 마리아에게서 육신을 취하시어 사람이 되셨음을 믿나이다.",
+          "typing": [
+            "Et incarnatus est",
+            "de Spiritu Sancto",
+            "ex Maria Virgine",
+            "et homo factus est"
+          ]
+        },
+        {
+          "la": "Crucifixus etiam pro nobis sub Pontio Pilato; passus et sepultus est,",
+          "ko": "본시오 빌라도 통치 아래서 저희를 위하여 십자가에 못 박혀 수난하고 묻히셨으며",
+          "typing": [
+            "Crucifixus etiam pro nobis",
+            "sub Pontio Pilato",
+            "passus et sepultus est"
+          ]
+        },
+        {
+          "la": "et resurrexit tertia die, secundum Scripturas,",
+          "ko": "성서 말씀대로 사흗날에 부활하시어",
+          "typing": [
+            "et resurrexit tertia die",
+            "secundum Scripturas"
+          ]
+        },
+        {
+          "la": "et ascendit in caelum, sedet ad dexteram Patris.",
+          "ko": "하늘에 올라 성부 오른편에 앉아 계심을 믿나이다.",
+          "typing": [
+            "et ascendit in caelum",
+            "sedet ad dexteram Patris"
+          ]
+        },
+        {
+          "la": "Et iterum venturus est cum gloria, iudicare vivos et mortuos, cuius regni non erit finis.",
+          "ko": "그분께서는 산 이와 죽은 이를 심판하러 영광 속에 다시 오시리니 그분의 나라는 끝이 없으리이다.",
+          "typing": [
+            "Et iterum venturus est",
+            "cum gloria",
+            "iudicare vivos et mortuos",
+            "cuius regni non erit finis"
+          ]
+        },
+        {
+          "la": "Et in Spiritum Sanctum, Dominum et vivificantem: qui ex Patre Filioque procedit.",
+          "ko": "또한 주님이시며 생명을 주시는 성령을 믿나이다. 성령께서는 성부와 성자에게서 발하시고",
+          "typing": [
+            "Et in Spiritum Sanctum",
+            "Dominum et vivificantem",
+            "qui ex Patre Filioque procedit"
+          ]
+        },
+        {
+          "la": "Qui cum Patre et Filio simul adoratur et conglorificatur: qui locutus est per prophetas.",
+          "ko": "성부와 성자와 더불어 영광과 흠숭을 받으시며 예언자들을 통하여 말씀하셨나이다.",
+          "typing": [
+            "Qui cum Patre et Filio",
+            "simul adoratur et conglorificatur",
+            "qui locutus est per prophetas"
+          ]
+        },
+        {
+          "la": "Et unam, sanctam, catholicam et apostolicam Ecclesiam.",
+          "ko": "하나이고 거룩하고 보편되며 사도로부터 이어 오는 교회를 믿나이다.",
+          "typing": [
+            "Et unam sanctam catholicam",
+            "et apostolicam Ecclesiam"
+          ]
+        },
+        {
+          "la": "Confiteor unum baptisma in remissionem peccatorum.",
+          "ko": "죄를 씻는 유일한 세례를 믿으며",
+          "typing": [
+            "Confiteor unum baptisma",
+            "in remissionem peccatorum"
+          ]
+        },
+        {
+          "la": "Et exspecto resurrectionem mortuorum, et vitam venturi saeculi. Amen.",
+          "ko": "죽은 이들의 부활과 내세의 삶을 기다리나이다. 아멘.",
+          "typing": [
+            "Et exspecto resurrectionem mortuorum",
+            "et vitam venturi saeculi",
+            "Amen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "apostles_creed",
+      "type": "creed",
+      "title": {
+        "ko": "사도 신경",
+        "la": "Symbolum Apostolorum"
+      },
+      "sourceIds": [
+        "cbck-ordo-missae",
+        "ewtn-latin-prayers"
+      ],
+      "sentences": [
+        {
+          "la": "Credo in Deum Patrem omnipotentem, Creatorem caeli et terrae.",
+          "ko": "전능하신 천주 성부 천지의 창조주를 저는 믿나이다.",
+          "typing": [
+            "Credo in Deum Patrem omnipotentem",
+            "Creatorem caeli et terrae"
+          ]
+        },
+        {
+          "la": "Et in Iesum Christum, Filium eius unicum, Dominum nostrum,",
+          "ko": "그 외아들 우리 주 예수 그리스도님",
+          "typing": [
+            "Et in Iesum Christum",
+            "Filium eius unicum",
+            "Dominum nostrum"
+          ]
+        },
+        {
+          "la": "qui conceptus est de Spiritu Sancto, natus ex Maria Virgine,",
+          "ko": "성령으로 인하여 동정 마리아께 잉태되어 나시고",
+          "typing": [
+            "qui conceptus est de Spiritu Sancto",
+            "natus ex Maria Virgine"
+          ]
+        },
+        {
+          "la": "passus sub Pontio Pilato, crucifixus, mortuus, et sepultus,",
+          "ko": "본시오 빌라도 통치 아래서 고난을 받으시고 십자가에 못 박혀 돌아가시고 묻히셨으며",
+          "typing": [
+            "passus sub Pontio Pilato",
+            "crucifixus mortuus et sepultus"
+          ]
+        },
+        {
+          "la": "descendit ad inferos, tertia die resurrexit a mortuis,",
+          "ko": "저승에 가시어 사흗날에 죽은 이들 가운데서 부활하시고",
+          "typing": [
+            "descendit ad inferos",
+            "tertia die resurrexit a mortuis"
+          ]
+        },
+        {
+          "la": "ascendit ad caelos, sedet ad dexteram Dei Patris omnipotentis,",
+          "ko": "하늘에 올라 전능하신 천주 성부 오른편에 앉으시며",
+          "typing": [
+            "ascendit ad caelos",
+            "sedet ad dexteram Dei Patris omnipotentis"
+          ]
+        },
+        {
+          "la": "inde venturus est iudicare vivos et mortuos.",
+          "ko": "그리로부터 산 이와 죽은 이를 심판하러 오시리라 믿나이다.",
+          "typing": [
+            "inde venturus est",
+            "iudicare vivos et mortuos"
+          ]
+        },
+        {
+          "la": "Credo in Spiritum Sanctum,",
+          "ko": "성령을 믿으며",
+          "typing": [
+            "Credo in Spiritum Sanctum"
+          ]
+        },
+        {
+          "la": "sanctam Ecclesiam catholicam, sanctorum communionem,",
+          "ko": "거룩하고 보편된 교회와 모든 성인의 통공을 믿으며",
+          "typing": [
+            "sanctam Ecclesiam catholicam",
+            "sanctorum communionem"
+          ]
+        },
+        {
+          "la": "remissionem peccatorum, carnis resurrectionem,",
+          "ko": "죄의 용서와 육신의 부활을 믿으며",
+          "typing": [
+            "remissionem peccatorum",
+            "carnis resurrectionem"
+          ]
+        },
+        {
+          "la": "vitam aeternam. Amen.",
+          "ko": "영원한 삶을 믿나이다. 아멘.",
+          "typing": [
+            "vitam aeternam",
+            "Amen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pater_noster",
+      "type": "rosary_prayer",
+      "title": {
+        "ko": "주님의 기도",
+        "la": "Pater Noster"
+      },
+      "sourceIds": [
+        "goodnews-prayerbook",
+        "ewtn-latin-prayers",
+        "adoremus-latin-prayers"
+      ],
+      "sentences": [
+        {
+          "la": "Pater noster, qui es in caelis, sanctificetur nomen tuum.",
+          "ko": "하늘에 계신 우리 아버지, 아버지의 이름이 거룩히 빛나시며",
+          "typing": [
+            "Pater noster",
+            "qui es in caelis",
+            "sanctificetur nomen tuum"
+          ]
+        },
+        {
+          "la": "Adveniat regnum tuum.",
+          "ko": "아버지의 나라가 오시며",
+          "typing": [
+            "Adveniat regnum tuum"
+          ]
+        },
+        {
+          "la": "Fiat voluntas tua, sicut in caelo et in terra.",
+          "ko": "아버지의 뜻이 하늘에서와 같이 땅에서도 이루어지소서!",
+          "typing": [
+            "Fiat voluntas tua",
+            "sicut in caelo et in terra"
+          ]
+        },
+        {
+          "la": "Panem nostrum quotidianum da nobis hodie, et dimitte nobis debita nostra sicut et nos dimittimus debitoribus nostris.",
+          "ko": "오늘 저희에게 일용할 양식을 주시고 저희에게 잘못한 이를 저희가 용서하오니 저희 죄를 용서하시고",
+          "typing": [
+            "Panem nostrum quotidianum",
+            "da nobis hodie",
+            "et dimitte nobis debita nostra",
+            "sicut et nos dimittimus debitoribus nostris"
+          ]
+        },
+        {
+          "la": "Et ne nos inducas in tentationem, sed libera nos a malo.",
+          "ko": "저희를 유혹에 빠지지 않게 하시고 악에서 구하소서.",
+          "typing": [
+            "Et ne nos inducas in tentationem",
+            "sed libera nos a malo"
+          ]
+        },
+        {
+          "la": "Amen.",
+          "ko": "아멘.",
+          "typing": [
+            "Amen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ave_maria",
+      "type": "rosary_prayer",
+      "title": {
+        "ko": "성모송",
+        "la": "Ave Maria"
+      },
+      "sourceIds": [
+        "goodnews-prayerbook",
+        "ewtn-latin-prayers",
+        "adoremus-latin-prayers"
+      ],
+      "sentences": [
+        {
+          "la": "Ave Maria, gratia plena, Dominus tecum.",
+          "ko": "은총이 가득하신 마리아님, 기뻐하소서! 주님께서 함께 계시니",
+          "typing": [
+            "Ave Maria",
+            "gratia plena",
+            "Dominus tecum"
+          ]
+        },
+        {
+          "la": "Benedicta tu in mulieribus, et benedictus fructus ventris tui, Iesus.",
+          "ko": "여인 중에 복되시며 태중의 아들 예수님 또한 복되시나이다.",
+          "typing": [
+            "Benedicta tu in mulieribus",
+            "et benedictus fructus ventris tui",
+            "Iesus"
+          ]
+        },
+        {
+          "la": "Sancta Maria, Mater Dei, ora pro nobis peccatoribus, nunc, et in hora mortis nostrae.",
+          "ko": "천주의 성모 마리아님, 이제와 저희 죽을 때에 저희 죄인을 위하여 빌어주소서.",
+          "typing": [
+            "Sancta Maria Mater Dei",
+            "ora pro nobis peccatoribus",
+            "nunc et in hora mortis nostrae"
+          ]
+        },
+        {
+          "la": "Amen.",
+          "ko": "아멘.",
+          "typing": [
+            "Amen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gloria_patri",
+      "type": "doxology",
+      "classification": "liturgical_doxology",
+      "title": {
+        "ko": "영광송",
+        "la": "Gloria Patri"
+      },
+      "sourceIds": [
+        "cbck-prayerbook",
+        "vatican-liturgical-latin"
+      ],
+      "sentences": [
+        {
+          "la": "Gloria Patri, et Filio, et Spiritui Sancto.",
+          "ko": "영광이 성부와 성자와 성령께",
+          "typing": [
+            "Gloria Patri et Filio",
+            "et Spiritui Sancto"
+          ]
+        },
+        {
+          "la": "Sicut erat in principio, et nunc et semper, et in saecula saeculorum. Amen.",
+          "ko": "처음과 같이 이제와 항상 영원히. 아멘.",
+          "typing": [
+            "Sicut erat in principio",
+            "et nunc et semper",
+            "et in saecula saeculorum",
+            "Amen"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fatima_prayer",
+      "type": "devotional_prayer",
+      "classification": "approved_korean_devotional_prayer",
+      "title": {
+        "ko": "구원을 비는 기도",
+        "la": "Oratio Fatimae"
+      },
+      "sourceIds": [
+        "cbck-prayerbook",
+        "fatima-decade-prayer-latin"
+      ],
+      "sentences": [
+        {
+          "la": "O mi Iesu, dimitte nobis peccata nostra; libera nos ab ignibus inferni; perduc omnes animas in caelum, praesertim maxime indigentes.",
+          "ko": "예수님, 저희 죄를 용서하시며 저희를 지옥 불에서 구하시고 연옥 영혼을 돌보시며 가장 버림받은 영혼을 돌보소서.",
+          "typing": [
+            "O mi Iesu",
+            "dimitte nobis peccata nostra",
+            "libera nos ab ignibus inferni",
+            "perduc omnes animas in caelum",
+            "praesertim maxime indigentes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hail_holy_queen",
+      "type": "marian_antiphon",
+      "title": {
+        "ko": "성모 찬송",
+        "en": "Hail, Holy Queen",
+        "la": "Salve Regina"
+      },
+      "sourceIds": [
+        "cbck-prayer-rosary-month",
+        "ewtn-latin-prayers",
+        "adoremus-latin-prayers"
+      ],
+      "sentences": [
+        {
+          "la": "Salve Regina, Mater misericordiae.",
+          "ko": "모후이시며 사랑이 넘친 어머니,",
+          "typing": [
+            "Salve Regina",
+            "Mater misericordiae"
+          ]
+        },
+        {
+          "la": "Vita, dulcedo, et spes nostra, salve.",
+          "ko": "우리의 생명, 기쁨, 희망이시여,",
+          "typing": [
+            "Vita dulcedo et spes nostra",
+            "salve"
+          ]
+        },
+        {
+          "la": "Ad te clamamus exsules filii Hevae. Ad te suspiramus, gementes et flentes in hac lacrimarum valle.",
+          "ko": "당신 우러러 하와의 그 자손들이 눈물을 흘리며 부르짖나이다, 슬픔의 골짜기에서.",
+          "typing": [
+            "Ad te clamamus",
+            "exsules filii Hevae",
+            "Ad te suspiramus",
+            "gementes et flentes",
+            "in hac lacrimarum valle"
+          ]
+        },
+        {
+          "la": "Eia ergo, Advocata nostra, illos tuos misericordes oculos ad nos converte.",
+          "ko": "우리들의 보호자 성모님, 불쌍한 저희를 인자로운 눈으로 굽어보소서.",
+          "typing": [
+            "Eia ergo Advocata nostra",
+            "illos tuos misericordes oculos",
+            "ad nos converte"
+          ]
+        },
+        {
+          "la": "Et Iesum, benedictum fructum ventris tui, nobis post hoc exsilium ostende.",
+          "ko": "귀양살이 끝날 때에 당신의 아들 우리 주 예수님 뵙게 하소서.",
+          "typing": [
+            "Et Iesum",
+            "benedictum fructum ventris tui",
+            "nobis post hoc exsilium ostende"
+          ]
+        },
+        {
+          "la": "O clemens, o pia, o dulcis Virgo Maria.",
+          "ko": "너그러우시고 자애로우시며 오! 아름다우신 동정 마리아님.",
+          "typing": [
+            "O clemens",
+            "o pia",
+            "o dulcis Virgo Maria"
+          ]
+        },
+        {
+          "la": "V. Ora pro nobis, Sancta Dei Genitrix.",
+          "ko": "천주의 성모님, 저희를 위하여 빌어 주시어",
+          "typing": [
+            "Ora pro nobis",
+            "Sancta Dei Genitrix"
+          ]
+        },
+        {
+          "la": "R. Ut digni efficiamur promissionibus Christi.",
+          "ko": "그리스도께서 약속하신 영원한 생명을 얻게 하소서.",
+          "typing": [
+            "Ut digni efficiamur",
+            "promissionibus Christi"
+          ]
+        }
+      ],
+      "postRosaryPrayerKo": [
+        "기도합시다.",
+        "하느님, 외아드님께서 삶과 죽음과 부활로 저희에게 영원한 구원을 마련해 주셨나이다.",
+        "복되신 동정 마리아와 함께 이 신비를 묵상하며 묵주 기도를 바치오니 저희가 그 가르침을 따라 영원한 생명을 얻게 하소서.",
+        "우리 주 그리스도를 통하여 비나이다.",
+        "아멘."
+      ]
+    }
+  ],
+  "mysterySets": [
+    {
+      "id": "joyful",
+      "title": {
+        "ko": "환희의 신비",
+        "la": "Mysteria Gaudiosa",
+        "en": "Joyful Mysteries"
+      },
+      "defaultDays": [
+        "monday",
+        "saturday"
+      ],
+      "sourceIds": [
+        "cbck-prayer-even",
+        "vatican-rosary-mysteries"
+      ],
+      "mysteries": [
+        {
+          "id": "joyful_1_annunciation",
+          "decade": 1,
+          "title": {
+            "ko": "마리아께서 예수님을 잉태하심",
+            "la": "Annuntiatio",
+            "en": "The Annunciation"
+          },
+          "announcement": {
+            "koOfficial": "1단 마리아께서 예수님을 잉태하심을 묵상합시다.",
+            "la": "Primum mysterium gaudiosum: Annuntiatio."
+          }
+        },
+        {
+          "id": "joyful_2_visitation",
+          "decade": 2,
+          "title": {
+            "ko": "마리아께서 엘리사벳을 찾아보심",
+            "la": "Visitatio",
+            "en": "The Visitation"
+          },
+          "announcement": {
+            "koOfficial": "2단 마리아께서 엘리사벳을 찾아보심을 묵상합시다.",
+            "la": "Secundum mysterium gaudiosum: Visitatio."
+          }
+        },
+        {
+          "id": "joyful_3_nativity",
+          "decade": 3,
+          "title": {
+            "ko": "마리아께서 예수님을 낳으심",
+            "la": "Nativitas Domini",
+            "en": "The Birth of Our Lord"
+          },
+          "announcement": {
+            "koOfficial": "3단 마리아께서 예수님을 낳으심을 묵상합시다.",
+            "la": "Tertium mysterium gaudiosum: Nativitas Domini."
+          }
+        },
+        {
+          "id": "joyful_4_presentation",
+          "decade": 4,
+          "title": {
+            "ko": "마리아께서 예수님을 성전에 바치심",
+            "la": "Praesentatio Domini",
+            "en": "The Presentation in the Temple"
+          },
+          "announcement": {
+            "koOfficial": "4단 마리아께서 예수님을 성전에 바치심을 묵상합시다.",
+            "la": "Quartum mysterium gaudiosum: Praesentatio Domini."
+          }
+        },
+        {
+          "id": "joyful_5_finding_in_temple",
+          "decade": 5,
+          "title": {
+            "ko": "마리아께서 잃으셨던 예수님을 성전에서 찾으심",
+            "la": "Inventio Iesu in Templo",
+            "en": "The Finding of Jesus in the Temple"
+          },
+          "announcement": {
+            "koOfficial": "5단 마리아께서 잃으셨던 예수님을 성전에서 찾으심을 묵상합시다.",
+            "la": "Quintum mysterium gaudiosum: Inventio Iesu in Templo."
+          }
+        }
+      ]
+    },
+    {
+      "id": "luminous",
+      "title": {
+        "ko": "빛의 신비",
+        "la": "Mysteria Luminosa",
+        "en": "Mysteries of Light"
+      },
+      "defaultDays": [
+        "thursday"
+      ],
+      "sourceIds": [
+        "cbck-prayer-even",
+        "vatican-rosary-mysteries"
+      ],
+      "mysteries": [
+        {
+          "id": "luminous_1_baptism",
+          "decade": 1,
+          "title": {
+            "ko": "예수님께서 세례 받으심",
+            "la": "Baptismus Iesu in Iordane",
+            "en": "The Baptism in the Jordan"
+          },
+          "announcement": {
+            "koOfficial": "1단 예수님께서 세례 받으심을 묵상합시다.",
+            "la": "Primum mysterium luminosum: Baptismus Iesu in Iordane."
+          }
+        },
+        {
+          "id": "luminous_2_wedding_at_cana",
+          "decade": 2,
+          "title": {
+            "ko": "예수님께서 카나에서 첫 기적을 행하심",
+            "la": "Nuptiae in Cana",
+            "en": "The Wedding Feast of Cana"
+          },
+          "announcement": {
+            "koOfficial": "2단 예수님께서 카나에서 첫 기적을 행하심을 묵상합시다.",
+            "la": "Secundum mysterium luminosum: Nuptiae in Cana."
+          }
+        },
+        {
+          "id": "luminous_3_proclamation",
+          "decade": 3,
+          "title": {
+            "ko": "예수님께서 하느님 나라를 선포하심",
+            "la": "Praedicatio Regni Dei",
+            "en": "The Proclamation of the Kingdom of God"
+          },
+          "announcement": {
+            "koOfficial": "3단 예수님께서 하느님 나라를 선포하심을 묵상합시다.",
+            "la": "Tertium mysterium luminosum: Praedicatio Regni Dei."
+          }
+        },
+        {
+          "id": "luminous_4_transfiguration",
+          "decade": 4,
+          "title": {
+            "ko": "예수님께서 거룩하게 변모하심",
+            "la": "Transfiguratio Domini",
+            "en": "The Transfiguration"
+          },
+          "announcement": {
+            "koOfficial": "4단 예수님께서 거룩하게 변모하심을 묵상합시다.",
+            "la": "Quartum mysterium luminosum: Transfiguratio Domini."
+          }
+        },
+        {
+          "id": "luminous_5_eucharist",
+          "decade": 5,
+          "title": {
+            "ko": "예수님께서 성체성사를 세우심",
+            "la": "Institutio Eucharistiae",
+            "en": "The Institution of the Eucharist"
+          },
+          "announcement": {
+            "koOfficial": "5단 예수님께서 성체성사를 세우심을 묵상합시다.",
+            "la": "Quintum mysterium luminosum: Institutio Eucharistiae."
+          }
+        }
+      ]
+    },
+    {
+      "id": "sorrowful",
+      "title": {
+        "ko": "고통의 신비",
+        "la": "Mysteria Dolorosa",
+        "en": "Sorrowful Mysteries"
+      },
+      "defaultDays": [
+        "tuesday",
+        "friday"
+      ],
+      "sourceIds": [
+        "cbck-prayer-even",
+        "vatican-rosary-mysteries"
+      ],
+      "mysteries": [
+        {
+          "id": "sorrowful_1_agony",
+          "decade": 1,
+          "title": {
+            "ko": "예수님께서 우리를 위하여 피땀 흘리심",
+            "la": "Agonia in Horto",
+            "en": "The Agony in the Garden"
+          },
+          "announcement": {
+            "koOfficial": "1단 예수님께서 우리를 위하여 피땀 흘리심을 묵상합시다.",
+            "la": "Primum mysterium dolorosum: Agonia in Horto."
+          }
+        },
+        {
+          "id": "sorrowful_2_scourging",
+          "decade": 2,
+          "title": {
+            "ko": "예수님께서 우리를 위하여 매 맞으심",
+            "la": "Flagellatio ad Columnam",
+            "en": "The Scourging at the Pillar"
+          },
+          "announcement": {
+            "koOfficial": "2단 예수님께서 우리를 위하여 매 맞으심을 묵상합시다.",
+            "la": "Secundum mysterium dolorosum: Flagellatio ad Columnam."
+          }
+        },
+        {
+          "id": "sorrowful_3_crowning_with_thorns",
+          "decade": 3,
+          "title": {
+            "ko": "예수님께서 우리를 위하여 가시관 쓰심",
+            "la": "Coronatio Spinis",
+            "en": "The Crowning with Thorns"
+          },
+          "announcement": {
+            "koOfficial": "3단 예수님께서 우리를 위하여 가시관 쓰심을 묵상합시다.",
+            "la": "Tertium mysterium dolorosum: Coronatio Spinis."
+          }
+        },
+        {
+          "id": "sorrowful_4_carrying_cross",
+          "decade": 4,
+          "title": {
+            "ko": "예수님께서 우리를 위하여 십자가 지심",
+            "la": "Baiulatio Crucis",
+            "en": "The Carrying of the Cross"
+          },
+          "announcement": {
+            "koOfficial": "4단 예수님께서 우리를 위하여 십자가 지심을 묵상합시다.",
+            "la": "Quartum mysterium dolorosum: Baiulatio Crucis."
+          }
+        },
+        {
+          "id": "sorrowful_5_crucifixion",
+          "decade": 5,
+          "title": {
+            "ko": "예수님께서 우리를 위하여 십자가에 못 박혀 돌아가심",
+            "la": "Crucifixio et Mors Domini Nostri",
+            "en": "The Crucifixion"
+          },
+          "announcement": {
+            "koOfficial": "5단 예수님께서 우리를 위하여 십자가에 못 박혀 돌아가심을 묵상합시다.",
+            "la": "Quintum mysterium dolorosum: Crucifixio et Mors Domini Nostri."
+          }
+        }
+      ]
+    },
+    {
+      "id": "glorious",
+      "title": {
+        "ko": "영광의 신비",
+        "la": "Mysteria Gloriosa",
+        "en": "Glorious Mysteries"
+      },
+      "defaultDays": [
+        "wednesday",
+        "sunday"
+      ],
+      "sourceIds": [
+        "cbck-prayer-even",
+        "vatican-rosary-mysteries"
+      ],
+      "mysteries": [
+        {
+          "id": "glorious_1_resurrection",
+          "decade": 1,
+          "title": {
+            "ko": "예수님께서 부활하심",
+            "la": "Resurrectio Domini",
+            "en": "The Resurrection"
+          },
+          "announcement": {
+            "koOfficial": "1단 예수님께서 부활하심을 묵상합시다.",
+            "la": "Primum mysterium gloriosum: Resurrectio Domini."
+          }
+        },
+        {
+          "id": "glorious_2_ascension",
+          "decade": 2,
+          "title": {
+            "ko": "예수님께서 승천하심",
+            "la": "Ascensio Domini",
+            "en": "The Ascension"
+          },
+          "announcement": {
+            "koOfficial": "2단 예수님께서 승천하심을 묵상합시다.",
+            "la": "Secundum mysterium gloriosum: Ascensio Domini."
+          }
+        },
+        {
+          "id": "glorious_3_descent_holy_spirit",
+          "decade": 3,
+          "title": {
+            "ko": "예수님께서 성령을 보내심",
+            "la": "Descensus Spiritus Sancti",
+            "en": "The Descent of the Holy Spirit"
+          },
+          "announcement": {
+            "koOfficial": "3단 예수님께서 성령을 보내심을 묵상합시다.",
+            "la": "Tertium mysterium gloriosum: Descensus Spiritus Sancti."
+          }
+        },
+        {
+          "id": "glorious_4_assumption",
+          "decade": 4,
+          "title": {
+            "ko": "예수님께서 마리아를 하늘에 불러올리심",
+            "la": "Assumptio Beatae Mariae Virginis",
+            "en": "The Assumption"
+          },
+          "announcement": {
+            "koOfficial": "4단 예수님께서 마리아를 하늘에 불러올리심을 묵상합시다.",
+            "la": "Quartum mysterium gloriosum: Assumptio Beatae Mariae Virginis."
+          }
+        },
+        {
+          "id": "glorious_5_coronation",
+          "decade": 5,
+          "title": {
+            "ko": "예수님께서 마리아께 천상 모후의 관을 씌우심",
+            "la": "Coronatio Mariae Reginae Caeli et Terrae",
+            "en": "The Crowning of Our Lady Queen of Heaven"
+          },
+          "announcement": {
+            "koOfficial": "5단 예수님께서 마리아께 천상 모후의 관을 씌우심을 묵상합시다.",
+            "la": "Quintum mysterium gloriosum: Coronatio Mariae Reginae Caeli et Terrae."
+          }
+        }
+      ]
+    }
+  ]
+}
