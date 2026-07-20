@@ -201,7 +201,7 @@ function getPrayer(content: RosaryContent, id: string): Prayer {
   const prayer = content.prayers.find((candidate) => candidate.id === id);
 
   if (prayer === undefined) {
-    throw new Error(`Prayer was not found: ${id}`);
+    throw new Error(`기도문 데이터에 없는 기도입니다: ${id}`);
   }
 
   return prayer;

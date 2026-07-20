@@ -53,13 +53,22 @@ export type MysterySet = z.infer<typeof mysterySetSchema>;
 export type Prayer = z.infer<typeof prayerSchema>;
 export type RosaryContent = z.infer<typeof rosaryContentSchema>;
 
-export const rosaryContent = rosaryContentSchema.parse(rosaryJson);
+const parsedContent = rosaryContentSchema.safeParse(rosaryJson);
+
+if (!parsedContent.success) {
+  const issues = parsedContent.error.issues
+    .map((issue) => `- ${issue.path.join(".")}: ${issue.message}`)
+    .join("\n");
+  throw new Error(`기도문 데이터(rosary-content.ko-la.json) 검증 실패:\n${issues}`);
+}
+
+export const rosaryContent = parsedContent.data;
 
 export function getPrayerById(id: string): Prayer {
   const prayer = rosaryContent.prayers.find((candidate) => candidate.id === id);
 
   if (prayer === undefined) {
-    throw new Error(`Prayer was not found: ${id}`);
+    throw new Error(`기도문 데이터에 없는 기도입니다: ${id}`);
   }
 
   return prayer;

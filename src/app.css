@@ -1305,6 +1305,29 @@ button:active,
   text-wrap: pretty;
 }
 
+.error-details {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.error-details summary {
+  cursor: pointer;
+}
+
+.error-details pre {
+  margin: 10px 0 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--canvas-quiet);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.6;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
 .state-actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
