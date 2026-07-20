@@ -1,0 +1,261 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  getAccuracy,
+  getCompletedSegmentCount,
+  getInitialPracticePosition,
+  type SessionStatus,
+} from "../lib/practiceSessionState";
+import type { PracticeSequence } from "../lib/rosarySequence";
+import {
+  appendCompletedSession,
+  clearActiveSession,
+  writeActiveSession,
+} from "../lib/sessionStorage";
+import { evaluateTyping, filterTypingInput } from "../lib/typing";
+
+export function usePracticeSession(sequence: PracticeSequence) {
+  const initial = useMemo(
+    () => getInitialPracticePosition(sequence, window.localStorage),
+    [sequence],
+  );
+  const [unitIndex, setUnitIndex] = useState(initial.unitIndex);
+  const [segmentIndex, setSegmentIndex] = useState(initial.segmentIndex);
+  const [typed, setTyped] = useState(initial.typed);
+  const [activeTypingMs, setActiveTypingMs] = useState(initial.activeTypingMs);
+  const [mistakeCount, setMistakeCount] = useState(initial.mistakeCount);
+  const [correctKeyCount, setCorrectKeyCount] = useState(initial.correctKeyCount);
+  const [mistakeKey, setMistakeKey] = useState<string | undefined>();
+  const [correctedIndex, setCorrectedIndex] = useState<number | undefined>();
+  const [status, setStatus] = useState<SessionStatus>(initial.status);
+  const completionSaved = useRef(false);
+  const currentUnit = sequence.units[unitIndex];
+  const currentSegment = currentUnit?.segments[segmentIndex];
+  const result = evaluateTyping(currentSegment?.latin ?? "", typed);
+  const completedSegments = getCompletedSegmentCount(sequence, unitIndex, segmentIndex);
+  const accuracy = getAccuracy(correctKeyCount, mistakeCount);
+  const charsPerMinute =
+    activeTypingMs < 5_000
+      ? undefined
+      : Math.round((correctKeyCount * 60_000) / activeTypingMs);
+  const nextSegmentInUnit = currentUnit?.segments[segmentIndex + 1];
+  const nextUnit = sequence.units[unitIndex + 1];
+  const nextPreview =
+    currentUnit !== undefined && nextSegmentInUnit !== undefined
+      ? { unit: currentUnit, segment: nextSegmentInUnit, isNewUnit: false }
+      : nextUnit?.segments[0] !== undefined
+        ? { unit: nextUnit, segment: nextUnit.segments[0], isNewUnit: true }
+        : undefined;
+
+  useEffect(() => {
+    if (status !== "active") {
+      return undefined;
+    }
+
+    const timer = window.setInterval(() => {
+      setActiveTypingMs((current) => current + 1_000);
+    }, 1_000);
+
+    return () => window.clearInterval(timer);
+  }, [status]);
+
+  useEffect(() => {
+    function pauseWhenHidden(): void {
+      if (document.hidden) {
+        setStatus("paused");
+      }
+    }
+
+    document.addEventListener("visibilitychange", pauseWhenHidden);
+    return () => document.removeEventListener("visibilitychange", pauseWhenHidden);
+  }, []);
+
+  useEffect(() => {
+    if (status === "completed") {
+      return;
+    }
+
+    writeActiveSession(window.localStorage, {
+      version: 4,
+      selectionKey: sequence.key,
+      selection: sequence.selection,
+      unitIndex,
+      segmentIndex,
+      typed,
+      activeTypingMs,
+      mistakeCount,
+      correctKeyCount,
+      isPaused: status === "paused",
+      savedAt: new Date().toISOString(),
+    });
+  }, [
+    activeTypingMs,
+    correctKeyCount,
+    mistakeCount,
+    segmentIndex,
+    sequence,
+    status,
+    typed,
+    unitIndex,
+  ]);
+
+  useEffect(() => {
+    if (!result.isComplete || status !== "active") {
+      return undefined;
+    }
+
+    const transition = window.setTimeout(() => {
+      const nextSegmentIndex = segmentIndex + 1;
+
+      setTyped("");
+      setMistakeKey(undefined);
+      setCorrectedIndex(undefined);
+
+      if (nextSegmentIndex < (currentUnit?.segments.length ?? 0)) {
+        setSegmentIndex(nextSegmentIndex);
+        return;
+      }
+
+      if (unitIndex + 1 < sequence.units.length) {
+        setUnitIndex(unitIndex + 1);
+        setSegmentIndex(0);
+        return;
+      }
+
+      setStatus("completed");
+    }, 150);
+
+    return () => window.clearTimeout(transition);
+  }, [
+    currentUnit,
+    result.isComplete,
+    segmentIndex,
+    sequence.units.length,
+    status,
+    unitIndex,
+  ]);
+
+  useEffect(() => {
+    if (status !== "completed" || completionSaved.current) {
+      return;
+    }
+
+    completionSaved.current = true;
+    clearActiveSession(window.localStorage);
+    appendCompletedSession(window.localStorage, {
+      id: crypto.randomUUID(),
+      selectionKey: sequence.key,
+      selectionLabel: sequence.label,
+      completedAt: new Date().toISOString(),
+      activeTypingMs,
+      totalSegments: sequence.totalSegments,
+      mistakeCount,
+      accuracy,
+      charsPerMinute,
+    });
+  }, [accuracy, activeTypingMs, charsPerMinute, mistakeCount, sequence, status]);
+
+  const appendLetter = useCallback(
+    (letter: string): void => {
+      if (status !== "active" || currentSegment === undefined || result.isComplete) {
+        return;
+      }
+
+      const acceptedLetter = filterTypingInput(letter).slice(0, 1);
+
+      if (acceptedLetter.length === 0) {
+        return;
+      }
+
+      const nextTyped = `${typed}${acceptedLetter}`;
+      const nextResult = evaluateTyping(currentSegment.latin, nextTyped);
+
+      if (!nextResult.isCorrectPrefix) {
+        setMistakeKey(acceptedLetter);
+        setMistakeCount((current) => current + 1);
+        return;
+      }
+
+      if (mistakeKey !== undefined) {
+        setCorrectedIndex(typed.length);
+      }
+
+      setTyped(nextTyped);
+      setCorrectKeyCount((current) => current + 1);
+      setMistakeKey(undefined);
+    },
+    [currentSegment, mistakeKey, result.isComplete, status, typed],
+  );
+
+  useEffect(() => {
+    function handlePhysicalKeyboard(event: KeyboardEvent): void {
+      if (event.metaKey || event.ctrlKey || event.altKey) {
+        return;
+      }
+
+      // 오타는 버퍼에 들어가지 않으므로 지울 것이 없다. 브라우저 뒤로가기만 막는다.
+      if (event.code === "Backspace") {
+        event.preventDefault();
+        return;
+      }
+
+      if (event.code === "Space") {
+        event.preventDefault();
+        appendLetter(" ");
+        return;
+      }
+
+      // 물리 키 위치(event.code)로 감지: 한글 IME가 켜져 있어도 동작한다 (QWERTY 기준)
+      const letterKey = /^Key([A-Z])$/.exec(event.code);
+
+      if (letterKey?.[1] !== undefined) {
+        event.preventDefault();
+        appendLetter(letterKey[1]);
+      }
+    }
+
+    window.addEventListener("keydown", handlePhysicalKeyboard);
+    return () => window.removeEventListener("keydown", handlePhysicalKeyboard);
+  }, [appendLetter]);
+
+  function restartPhrase(): void {
+    setTyped("");
+    setMistakeKey(undefined);
+    setCorrectedIndex(undefined);
+    setStatus("active");
+  }
+
+  function restartSession(): void {
+    completionSaved.current = false;
+    setUnitIndex(0);
+    setSegmentIndex(0);
+    setTyped("");
+    setActiveTypingMs(0);
+    setMistakeCount(0);
+    setCorrectKeyCount(0);
+    setMistakeKey(undefined);
+    setCorrectedIndex(undefined);
+    setStatus("active");
+  }
+
+  return {
+    accuracy,
+    activeTypingMs,
+    appendLetter,
+    charsPerMinute,
+    completedSegments,
+    correctedIndex,
+    currentSegment,
+    currentUnit,
+    mistakeCount,
+    mistakeKey,
+    nextPreview,
+    restartPhrase,
+    restartSession,
+    result,
+    segmentIndex,
+    status,
+    togglePause: () =>
+      setStatus((current) => (current === "active" ? "paused" : "active")),
+    unitIndex,
+  };
+}
