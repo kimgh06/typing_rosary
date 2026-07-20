@@ -20,10 +20,12 @@ export default defineConfig(({ mode }) => {
     server: {
       host: "0.0.0.0",
       port,
+      allowedHosts: ["rosarium.kimgh06.com"],
     },
     preview: {
       host: "0.0.0.0",
       port,
+      allowedHosts: ["rosarium.kimgh06.com"],
     },
     test: {
       environment: "jsdom",
