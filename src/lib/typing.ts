@@ -24,11 +24,13 @@ export function normalizeForTyping(value: string): string {
     .toLowerCase();
 }
 
-export function getTypingGuide(value: string): string {
-  return expandLigatures(value)
-    .normalize("NFD")
-    .replace(/\p{Diacritic}/gu, "")
-    .replace(/[^A-Za-z]+/g, " ")
+// 화면 표시용: 강세 부호(á é í ó ú)는 남기고 쉼표·마침표 등 구두점만 뺀다.
+// 입력 대조는 evaluateTyping이 별도로 알파벳까지 벗겨 처리한다.
+export function toDisplayText(value: string): string {
+  return value
+    .normalize("NFC")
+    .replace(/[^\p{L} ]+/gu, " ")
+    .replace(/\s+/g, " ")
     .trim();
 }
 

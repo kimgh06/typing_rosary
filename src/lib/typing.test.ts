@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
   evaluateTyping,
   filterTypingInput,
-  getTypingGuide,
   normalizeForTyping,
 } from "./typing";
 
@@ -17,11 +16,6 @@ describe("typing helpers", () => {
   it("filters user input down to Latin alphabet keys and spaces", () => {
     expect(filterTypingInput("Ave 123 마리아!")).toBe("Ave  ");
     expect(filterTypingInput("pater noster")).toBe("pater noster");
-  });
-
-  it("keeps word boundaries in the visual typing guide", () => {
-    expect(getTypingGuide("Ave María, grátia plena.")).toBe("Ave Maria gratia plena");
-    expect(getTypingGuide("Cæli et œconomia")).toBe("Caeli et oeconomia");
   });
 
   it("requires spaces between words", () => {

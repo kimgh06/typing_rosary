@@ -7,6 +7,7 @@ import {
   type PracticeSelection,
   selectPracticeDecades,
 } from "./rosarySelection";
+import { toDisplayText } from "./typing";
 
 const OPENING_AVE_COUNT = 3;
 const DECADE_AVE_COUNT = 10;
@@ -146,7 +147,7 @@ function createDecadeUnits(
       segments: [
         {
           id: `${decade.id}:announcement:0`,
-          latin: mystery.announcement.la,
+          latin: toDisplayText(mystery.announcement.la),
           korean: mystery.announcement.koOfficial,
         },
       ],
@@ -191,7 +192,9 @@ function createPrayerUnit(prayer: Prayer, kind: PracticeUnit["kind"]): PracticeU
     titleLa: prayer.title.la,
     segments: prayer.sentences.map((sentence, sentenceIndex) => ({
       id: `${prayer.id}:${sentenceIndex}`,
-      latin: sentence.typing.join(" "),
+      // 표시는 강세 부호만 남긴 원문(구두점 제외), 입력 대조는 evaluateTyping이 알파벳으로 정규화한다.
+      // (typing 필드는 la를 알파벳으로 나눈 사본이라 이제 표시엔 쓰지 않는다)
+      latin: toDisplayText(sentence.la),
       korean: sentence.ko,
     })),
   };

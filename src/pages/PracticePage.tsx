@@ -8,7 +8,6 @@ import { rosaryContent } from "../content/rosaryContent";
 import { usePracticeSession } from "../hooks/usePracticeSession";
 import { formatDuration } from "../lib/format";
 import { buildPracticeSequence, parsePracticeSelection } from "../lib/rosarySequence";
-import { getTypingGuide } from "../lib/typing";
 
 export function PracticePage() {
   const [searchParams] = useSearchParams();
@@ -24,7 +23,7 @@ export function PracticePage() {
   const session = usePracticeSession(sequence);
   const currentUnit = session.currentUnit;
   const currentSegment = session.currentSegment;
-  const typingGuide = getTypingGuide(currentSegment?.latin ?? "");
+  const typingGuide = currentSegment?.latin ?? "";
   const remainingSegments = Math.max(
     sequence.totalSegments - session.completedSegments - 1,
     0,
@@ -212,7 +211,7 @@ function getNextPreviewText(
   currentUnit: ReturnType<typeof usePracticeSession>["currentUnit"],
 ): string {
   if (!preview.isNewUnit) {
-    return getTypingGuide(preview.segment.latin);
+    return preview.segment.latin;
   }
 
   if (
@@ -222,7 +221,7 @@ function getNextPreviewText(
     return `${preview.unit.titleKo} ${preview.unit.repetition}/${preview.unit.repetitionTotal} — 같은 기도 반복`;
   }
 
-  return `${preview.unit.titleKo} — ${getTypingGuide(preview.segment.latin)}`;
+  return `${preview.unit.titleKo} — ${preview.segment.latin}`;
 }
 
 function getPositionLabel(
