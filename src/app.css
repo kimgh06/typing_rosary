@@ -355,6 +355,7 @@ button:active,
 .latin-kicker {
   margin: 0;
   color: var(--wine);
+  font-family: var(--font-display-ko);
   font-size: 12px;
   font-weight: 800;
 }
