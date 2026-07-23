@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { Link } from "react-router";
+import { useEffect, useMemo, useState } from "react";
+import { Link, useSearchParams } from "react-router";
 import { PreparationRangeDetails } from "../components/PreparationRangeDetails";
 import { RosaryProgress } from "../components/RosaryProgress";
 import { getTodayMysterySet, rosaryContent } from "../content/rosaryContent";
@@ -27,15 +27,32 @@ const rangeOptions = [
 
 const todayMysterySet = getTodayMysterySet(new Date());
 
+const rangeIds = rangeOptions.map((option) => option.id);
+
+function isRange(value: string | null): value is PracticeRange {
+  return value !== null && (rangeIds as readonly string[]).includes(value);
+}
+
 export function HomePage() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [activeSession] = useState(() => readActiveSession(window.localStorage));
   const [completedSessions] = useState(() =>
     readCompletedSessions(window.localStorage),
   );
-  const [range, setRange] = useState<PracticeRange>("today");
-  const [mysterySetId, setMysterySetId] = useState(todayMysterySet.id);
-  const [mysteryId, setMysteryId] = useState(todayMysterySet.mysteries[0]?.id ?? "");
-  const [prayerId, setPrayerId] = useState(defaultPrayerId);
+  // 선택 상태는 쿼리스트링에서 초기화해 새로고침에도 유지한다.
+  const [range, setRange] = useState<PracticeRange>(() => {
+    const value = searchParams.get("range");
+    return isRange(value) ? value : "today";
+  });
+  const [mysterySetId, setMysterySetId] = useState(
+    () => searchParams.get("mysterySet") ?? todayMysterySet.id,
+  );
+  const [mysteryId, setMysteryId] = useState(
+    () => searchParams.get("mystery") ?? todayMysterySet.mysteries[0]?.id ?? "",
+  );
+  const [prayerId, setPrayerId] = useState(
+    () => searchParams.get("prayer") ?? defaultPrayerId,
+  );
   const selection = useMemo<PracticeSelection>(() => {
     switch (range) {
       case "today":
@@ -55,6 +72,14 @@ export function HomePage() {
     () => buildPracticeSequence(rosaryContent, selection),
     [selection],
   );
+
+  // 선택이 바뀔 때마다 쿼리스트링에 반영(히스토리 오염 방지로 replace).
+  useEffect(() => {
+    setSearchParams(
+      { range, mysterySet: mysterySetId, mystery: mysteryId, prayer: prayerId },
+      { replace: true },
+    );
+  }, [range, mysterySetId, mysteryId, prayerId, setSearchParams]);
   const resumedSequence = useMemo(
     () =>
       activeSession === undefined
