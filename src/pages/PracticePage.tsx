@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router";
 import { LatinKeyboard } from "../components/LatinKeyboard";
 import { CompletionPanel, PausePanel } from "../components/PracticeStatePanels";
 import { RosaryProgress } from "../components/RosaryProgress";
+import { ShareButton } from "../components/ShareButton";
 import { TypingLine } from "../components/TypingLine";
 import { rosaryContent } from "../content/rosaryContent";
 import { usePracticeSession } from "../hooks/usePracticeSession";
@@ -99,6 +100,8 @@ export function PracticePage() {
           <span aria-hidden="true">Ⅱ</span>
           일시 정지
         </button>
+
+        <ShareButton className="rail-share-button" />
       </aside>
 
       <main className="practice-main">
@@ -114,6 +117,7 @@ export function PracticePage() {
             <strong>{currentUnit?.mysterySetTitleKo ?? currentUnit?.titleKo}</strong>
             <span>{remainingSegments}구절 남음</span>
           </p>
+          <ShareButton className="" label="" />
           <button
             onClick={session.togglePause}
             type="button"

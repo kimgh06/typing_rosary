@@ -992,6 +992,36 @@ button:active,
   font-family: var(--font-mono);
 }
 
+.share-button,
+.rail-share-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  color: var(--ink);
+  background: var(--surface);
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.share-button:hover,
+.rail-share-button:hover {
+  border-color: var(--wine);
+  background: var(--wine-tint);
+}
+
+.share-button span,
+.rail-share-button span {
+  color: var(--wine);
+  font-family: var(--font-mono);
+}
+
 .practice-main {
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto auto;
@@ -1642,7 +1672,7 @@ button:active,
     top: 0;
     z-index: 3;
     display: grid;
-    grid-template-columns: 40px minmax(0, 1fr) 40px;
+    grid-template-columns: 40px minmax(0, 1fr) 40px 40px;
     min-height: 56px;
     align-items: center;
     padding: 0 8px;

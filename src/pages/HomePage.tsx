@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { PreparationRangeDetails } from "../components/PreparationRangeDetails";
 import { RosaryProgress } from "../components/RosaryProgress";
+import { ShareButton } from "../components/ShareButton";
 import { getTodayMysterySet, rosaryContent } from "../content/rosaryContent";
 import { defaultPrayerId } from "../lib/rosarySelection";
 import {
@@ -187,6 +188,8 @@ export function HomePage() {
               이 범위로 시작
               <span aria-hidden="true">→</span>
             </Link>
+
+            <ShareButton />
           </aside>
         </div>
 

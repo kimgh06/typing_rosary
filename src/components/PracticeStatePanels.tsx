@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { ShareButton } from "./ShareButton";
 
 type PausePanelProps = {
   readonly positionLabel: string;
@@ -96,6 +97,10 @@ export function CompletionPanel({
         <button className="primary-button" onClick={onRestartSession} type="button">
           같은 범위 다시 연습
         </button>
+        <ShareButton
+          className=""
+          text={`묵주기도 연습 「${label}」 · 정확도 ${accuracy}% · 시간 ${elapsedLabel}`}
+        />
         <Link to="/">다른 범위 고르기</Link>
       </div>
     </section>
