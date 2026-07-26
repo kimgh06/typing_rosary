@@ -87,13 +87,13 @@ export function TypingLine({
       className={`typing-track ${guide.length > LONG_GUIDE_LENGTH ? "typing-track-long" : ""}`}
     >
       <span className="visually-hidden">입력 안내: {guide}</span>
-      {words.map(({ items, space }, wordIndex) => (
-        <span className="typing-word" key={wordIndex}>
-          {items.map((token, tokenIndex) => (
+      {words.map(({ items, space }) => (
+        <span className="typing-word" key={`w${items[0]?.exp ?? space?.exp ?? "end"}`}>
+          {items.map((token) => (
             <span
               aria-hidden="true"
               className={`typing-character ${stateClasses(token.exp)}`}
-              key={tokenIndex}
+              key={token.exp}
             >
               {token.char}
             </span>

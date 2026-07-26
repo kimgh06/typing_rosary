@@ -1,9 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  evaluateTyping,
-  filterTypingInput,
-  normalizeForTyping,
-} from "./typing";
+import { evaluateTyping, filterTypingInput, normalizeForTyping } from "./typing";
 
 describe("typing helpers", () => {
   it("normalizes Latin prayer text into alphabet-and-space input targets", () => {

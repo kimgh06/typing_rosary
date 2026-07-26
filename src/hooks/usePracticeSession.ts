@@ -35,6 +35,7 @@ export function usePracticeSession(sequence: PracticeSequence) {
   const [correctedIndex, setCorrectedIndex] = useState<number | undefined>();
   const [status, setStatus] = useState<SessionStatus>(initial.status);
   const completionSaved = useRef(false);
+  const clickAudioRef = useRef<HTMLAudioElement | null>(null);
   const currentUnit = sequence.units[unitIndex];
   const currentSegment = currentUnit?.segments[segmentIndex];
   const result = evaluateTyping(currentSegment?.latin ?? "", typed);
@@ -52,6 +53,17 @@ export function usePracticeSession(sequence: PracticeSequence) {
       : nextUnit?.segments[0] !== undefined
         ? { unit: nextUnit, segment: nextUnit.segments[0], isNewUnit: true }
         : undefined;
+
+  useEffect(() => {
+    // load click audio from public folder
+    clickAudioRef.current = new Audio("/click.mp3");
+    clickAudioRef.current.preload = "auto";
+
+    return () => {
+      clickAudioRef.current?.pause();
+      clickAudioRef.current = null;
+    };
+  }, []);
 
   useEffect(() => {
     if (status !== "active") {
@@ -163,6 +175,19 @@ export function usePracticeSession(sequence: PracticeSequence) {
 
   const appendLetter = useCallback(
     (letter: string): void => {
+      // 키보드 입력 소리 재생
+      try {
+        const clickAudio = clickAudioRef.current;
+        if (clickAudio === null) {
+          throw new Error("click audio not loaded");
+        }
+        clickAudio.currentTime = 0.1;
+        clickAudio.play();
+      } catch (e) {
+        // ignore play errors (e.g. user hasn't interacted yet)
+        console.error("click audio play error:", e);
+      }
+
       if (status !== "active" || currentSegment === undefined || result.isComplete) {
         return;
       }

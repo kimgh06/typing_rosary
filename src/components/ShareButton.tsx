@@ -29,9 +29,7 @@ export function ShareButton({
     }
 
     try {
-      await navigator.clipboard.writeText(
-        text === undefined ? url : `${text}\n${url}`,
-      );
+      await navigator.clipboard.writeText(text === undefined ? url : `${text}\n${url}`);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
