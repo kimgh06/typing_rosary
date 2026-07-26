@@ -34,6 +34,8 @@
   --mistake: #9b3f35;
   --radius-panel: 8px;
   --radius-control: 6px;
+  /* 타이핑 글자 한 칸의 높이. 낮은 화면에서 줄여 연습 화면이 스크롤 없이 담기게 한다. */
+  --typing-cell: clamp(29px, 3.8vh, 68px);
   --font-serif: "Noto Serif KR", Georgia, "Times New Roman", serif;
   --font-latin: Literata, "Noto Serif KR", Georgia, serif;
   --font-display-ko: Catholic, "Noto Serif KR", Georgia, serif;
@@ -887,6 +889,187 @@ button:active,
   opacity: 0.68;
 }
 
+/* 묵주 형상 뷰(SVG) — 타이핑 글자 아래. 좌표는 src/lib/rosaryShape.ts, 설계는 docs 12장. */
+.practice-rosary-shape {
+  display: flex;
+  width: calc(100% + 80px); /* practice-main 좌우 패딩(40px)까지 상쇄 */
+  flex: 0 0 auto;
+  justify-content: center;
+  margin-top: 6px;
+  margin-inline: -40px;
+  min-height: 0;
+}
+
+.rosary-shape-wrap {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+/* 20단처럼 같은 묵주를 여러 바퀴 도는 경우의 바퀴 표시 */
+.rosary-lap {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+/* 묵주 캔버스(3D 투영). 연습 화면 좌우 여백까지 넘어 화면을 꽉 채운다. */
+.rosary-canvas-frame {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+}
+
+.rosary-canvas {
+  display: block;
+  width: 100%;
+  height: 100px;
+  cursor: grab; /* 드래그로 시점 변경 */
+  touch-action: none;
+}
+
+.rshape-cord {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 0.7;
+  opacity: 0.8;
+}
+
+/* 십자고상: 버건디, 구슬의 얇은 윤곽과 어울리는 가는 선 */
+.rshape-crucifix {
+  fill: none;
+  stroke: var(--wine);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  transition:
+    stroke 150ms ease,
+    stroke-width 150ms ease;
+}
+
+/* 사도신경을 바치는 동안(십자고상이 현재 위치) 굵게 강조 */
+.rshape-crucifix.rshape-current {
+  stroke: var(--brass);
+  stroke-width: 2.4;
+}
+
+.rshape-crucifix.rshape-complete {
+  opacity: 0.55;
+}
+
+/* 색 역할 — 버건디: 십자고상 / 골드: 주요 구슬(주님의 기도)·핵심 연결 / 베이지: 일반 구슬.
+   진행 상태는 색이 아니라 채움으로 구분한다: 빈=남음, 채움=완료, 골드 링=현재. */
+.rshape-bead {
+  stroke-width: 0.8;
+  transition:
+    fill 150ms ease,
+    stroke 150ms ease;
+}
+
+/* 앞줄이 뒷줄을 가려야 하므로 채움은 반드시 불투명하게 둔다. */
+.rshape-remaining {
+  fill: #f2ebe0;
+  stroke: var(--line-strong);
+}
+
+.rshape-complete {
+  fill: var(--ghost);
+  stroke: var(--ghost);
+}
+
+.rshape-bead.rshape-major.rshape-remaining {
+  fill: var(--brass-tint);
+  stroke: var(--brass);
+}
+
+.rshape-bead.rshape-major.rshape-complete {
+  fill: var(--brass);
+  stroke: var(--brass);
+}
+
+.rshape-bead.rshape-current {
+  fill: var(--brass-tint);
+  stroke: var(--brass);
+  stroke-width: 1.1;
+}
+
+/* 중앙 연결부(메달): 미니멀한 골드 마름모 */
+.rshape-medal {
+  fill: var(--surface);
+  stroke: var(--brass);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  transition: fill 150ms ease;
+}
+
+.rshape-medal.rshape-complete {
+  fill: var(--brass);
+}
+
+.rshape-medal.rshape-current {
+  fill: var(--brass-tint);
+}
+
+.rshape-ring {
+  fill: none;
+  stroke: var(--brass);
+  stroke-width: 0.9;
+  opacity: 0.9;
+}
+
+/* 방금 넘어온 current 알: pulse + 광륜(halo). docs 12.5. */
+@keyframes rshape-pulse {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(var(--pulse, 1.3));
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.rshape-bead.entered {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rshape-pulse 520ms ease-out;
+}
+
+@keyframes rshape-halo {
+  from {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  to {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.rshape-halo {
+  fill: none;
+  stroke: var(--brass);
+  stroke-width: 0.8;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: rshape-halo 520ms ease-out forwards;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rshape-bead.entered {
+    animation: none;
+  }
+
+  .rshape-halo {
+    display: none;
+  }
+}
+
 .rosary-progress-compact .bead-groups {
   gap: 6px;
 }
@@ -953,6 +1136,7 @@ button:active,
   font-weight: 600;
   line-height: 1.28;
   text-wrap: balance;
+  overflow-wrap: anywhere;
 }
 
 .practice-scope > p:last-child {
@@ -1023,11 +1207,13 @@ button:active,
   font-family: var(--font-mono);
 }
 
+/* 연습 화면은 한 화면에 담아 스크롤이 생기지 않게 한다. */
 .practice-main {
   display: grid;
   grid-template-rows: minmax(0, 1fr) auto auto;
   min-width: 0;
-  min-height: 100dvh;
+  height: 100dvh;
+  min-height: 0;
   padding: 28px 40px 24px;
   background: var(--surface);
 }
@@ -1040,9 +1226,11 @@ button:active,
 .typing-workspace {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto auto minmax(420px, 1fr);
+  /* 묵주 형상은 제 높이를 지키고(마지막 행 auto), 타이핑 영역이 남는 높이를 흡수한다. */
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
   width: min(100%, 1120px);
   min-width: 0;
+  min-height: 0;
   margin: 0 auto;
 }
 
@@ -1072,24 +1260,32 @@ button:active,
 .latin-phrase {
   display: flex;
   min-width: 0;
+  min-height: 0;
   flex-direction: column;
-  justify-content: center;
-  padding: 40px 0 48px;
+  justify-content: flex-start;
+  overflow-y: auto;
+  overflow-x: visible;
+  padding: clamp(14px, 1.8vh, 24px) 0 clamp(10px, 1.4vh, 16px);
 }
 
 .latin-phrase > .eyebrow {
-  margin-bottom: 18px;
+  margin-bottom: clamp(2px, 0.8vh, 18px);
 }
 
+/* 크기를 화면 높이에 맞춰 줄여 연습 화면이 한 화면에 담기게 한다(스크롤 없음).
+   충분히 높은 화면에서는 기존 크기(52px / 68px)를 그대로 쓴다. */
 .typing-track {
   display: flex;
-  min-height: 68px;
-  max-width: 1000px;
+  min-height: var(--typing-cell);
+  max-width: 100%;
+  margin-inline: auto;
+  flex-shrink: 1;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   font-family: var(--font-latin);
-  font-size: 52px;
+  font-size: clamp(22px, 3.3vh, 52px);
   font-weight: 600;
   line-height: 1.12;
 }
@@ -1102,7 +1298,7 @@ button:active,
 .typing-space {
   display: inline-grid;
   width: 28px;
-  height: 68px;
+  height: var(--typing-cell);
   flex: 0 0 28px;
   place-items: center;
   color: var(--brass);
@@ -1114,7 +1310,7 @@ button:active,
 .typing-character {
   display: inline-grid;
   min-width: 32px;
-  height: 68px;
+  height: var(--typing-cell);
   place-items: center;
   border-bottom: 2px solid transparent;
   border-radius: 3px;
@@ -1169,34 +1365,36 @@ button:active,
 }
 
 .typing-track-long {
-  font-size: 34px;
+  font-size: clamp(22px, 3.6vh, 34px);
 }
 
 .typing-track-long .typing-character {
   min-width: 22px;
-  height: 48px;
+  height: clamp(32px, 5vh, 48px);
 }
 
 .typing-track-long .typing-space {
   width: 18px;
-  height: 48px;
+  height: clamp(32px, 5vh, 48px);
   flex-basis: 18px;
   font-size: 14px;
 }
 
 .typing-status {
-  min-height: 24px;
-  margin: 18px 0 0;
+  min-height: clamp(10px, 1.6vh, 24px);
+  margin: clamp(2px, 0.8vh, 18px) 0 0;
   color: var(--muted);
   font-size: 16px;
+  text-align: center;
 }
 
 .typing-preview {
-  margin: 26px 0 0;
+  margin: clamp(8px, 2vh, 26px) 0 0;
   color: var(--ghost);
   font-family: var(--font-latin);
   font-size: 18px;
   font-weight: 500;
+  text-align: center;
 }
 
 .typing-preview-label {
@@ -1209,13 +1407,13 @@ button:active,
 
 .translation-rail {
   align-self: stretch;
-  padding: 24px 0;
+  padding: clamp(6px, 1.4vh, 24px) 0;
   border-bottom: 1px solid var(--line);
 }
 
 .translation-rail > p:nth-child(2) {
   max-width: 760px;
-  margin: 12px 0;
+  margin: clamp(5px, 1.2vh, 12px) 0;
   color: var(--ink-soft);
   font-size: 16px;
   line-height: 1.65;
@@ -1254,9 +1452,9 @@ button:active,
 .latin-keyboard {
   display: grid;
   width: min(100%, 720px);
-  gap: 7px;
+  gap: clamp(4px, 1vh, 7px);
   margin: 0 auto;
-  padding: 16px 20px 8px;
+  padding: clamp(8px, 2vh, 16px) 20px 8px;
   border: 0;
   border-top: 1px solid var(--line);
 }
@@ -1269,7 +1467,7 @@ button:active,
 
 .keyboard-key {
   width: 44px;
-  height: 42px;
+  height: clamp(32px, 5.2vh, 42px);
   flex: 0 0 44px;
   border: 1px solid var(--line-strong);
   border-radius: 5px;
@@ -1484,7 +1682,7 @@ button:active,
 
   .typing-workspace {
     grid-template-columns: 1fr;
-    grid-template-rows: auto auto minmax(360px, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
   }
 
   .translation-rail {
@@ -1766,8 +1964,9 @@ button:active,
 
   .latin-phrase {
     min-height: 0;
-    flex: 1 1 auto;
+    flex: 0 0 auto;
     justify-content: safe center;
+    overflow: visible;
     padding: 24px 0 20px;
   }
 
@@ -1954,5 +2153,23 @@ button:active,
   :root:root:root *::after {
     scroll-behavior: auto;
     transition-duration: 0.01ms;
+  }
+}
+
+/* 낮은 화면에서는 보조 정보인 "다음" 미리보기를 접어 연습 화면을 한 화면에 유지한다. */
+@media (max-height: 780px) and (min-width: 1024px) {
+  .typing-preview {
+    display: none;
+  }
+}
+
+/* 모바일에서도 타이핑·묵주가 잘리지 않도록 보조 정보와 여백을 접는다. */
+@media (max-width: 767px) {
+  .typing-preview {
+    display: none;
+  }
+
+  .latin-phrase {
+    padding: 12px 0 8px;
   }
 }

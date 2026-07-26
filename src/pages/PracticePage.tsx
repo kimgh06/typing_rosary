@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { Link, useSearchParams } from "react-router";
 import { LatinKeyboard } from "../components/LatinKeyboard";
 import { CompletionPanel, PausePanel } from "../components/PracticeStatePanels";
+import { RosaryCanvas } from "../components/RosaryCanvas";
 import { RosaryProgress } from "../components/RosaryProgress";
 import { ShareButton } from "../components/ShareButton";
 import { TypingLine } from "../components/TypingLine";
@@ -187,6 +188,10 @@ export function PracticePage() {
                     {getNextPreviewText(session.nextPreview, currentUnit)}
                   </p>
                 )}
+              </div>
+
+              <div className="practice-rosary-shape">
+                <RosaryCanvas current={session.unitIndex} units={sequence.units} />
               </div>
             </section>
 
