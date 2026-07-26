@@ -175,19 +175,6 @@ export function usePracticeSession(sequence: PracticeSequence) {
 
   const appendLetter = useCallback(
     (letter: string): void => {
-      // 키보드 입력 소리 재생
-      try {
-        const clickAudio = clickAudioRef.current;
-        if (clickAudio === null) {
-          throw new Error("click audio not loaded");
-        }
-        clickAudio.currentTime = 0.1;
-        clickAudio.play();
-      } catch (e) {
-        // ignore play errors (e.g. user hasn't interacted yet)
-        console.error("click audio play error:", e);
-      }
-
       if (status !== "active" || currentSegment === undefined || result.isComplete) {
         return;
       }
@@ -198,24 +185,39 @@ export function usePracticeSession(sequence: PracticeSequence) {
         return;
       }
 
-      const nextTyped = `${typed}${acceptedLetter}`;
-      const nextResult = evaluateTyping(currentSegment.latin, nextTyped);
+      setTyped((currentTyped) => {
+        const nextTyped = `${currentTyped}${acceptedLetter}`;
+        const nextResult = evaluateTyping(currentSegment.latin, nextTyped);
 
-      if (!nextResult.isCorrectPrefix) {
-        setMistakeKey(acceptedLetter);
-        setMistakeCount((current) => current + 1);
-        return;
-      }
+        if (!nextResult.isCorrectPrefix) {
+          setMistakeKey(acceptedLetter);
+          setMistakeCount((current) => current + 1);
+          return currentTyped;
+        }
 
-      if (mistakeKey !== undefined) {
-        setCorrectedIndex(typed.length);
-      }
+        // 키보드 입력 소리 재생
+        try {
+          const clickAudio = clickAudioRef.current;
+          if (clickAudio === null) {
+            throw new Error("click audio not loaded");
+          }
+          clickAudio.currentTime = 0.1;
+          clickAudio.play();
+        } catch (e) {
+          // ignore play errors (e.g. user hasn't interacted yet)
+          console.error("click audio play error:", e);
+        }
 
-      setTyped(nextTyped);
-      setCorrectKeyCount((current) => current + 1);
-      setMistakeKey(undefined);
+        if (mistakeKey !== undefined) {
+          setCorrectedIndex(currentTyped.length);
+        }
+
+        setCorrectKeyCount((current) => current + 1);
+        setMistakeKey(undefined);
+        return nextTyped;
+      });
     },
-    [currentSegment, mistakeKey, result.isComplete, status, typed],
+    [currentSegment, mistakeKey, result.isComplete, status],
   );
 
   useEffect(() => {

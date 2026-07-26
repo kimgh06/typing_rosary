@@ -6,6 +6,16 @@ type LatinKeyboardProps = {
   showHint: boolean;
 };
 
+function pressKeyboardKey(
+  event: React.PointerEvent<HTMLButtonElement>,
+  key: string,
+  onKeyPress: (key: string) => void,
+): void {
+  event.preventDefault();
+  event.currentTarget.setPointerCapture(event.pointerId);
+  onKeyPress(key);
+}
+
 export function LatinKeyboard({
   rows,
   onKeyPress,
@@ -26,7 +36,7 @@ export function LatinKeyboard({
                 className={`keyboard-key ${isNext ? "keyboard-key-next" : ""}`}
                 disabled={disabled}
                 key={key}
-                onClick={() => onKeyPress(key)}
+                onPointerDown={(event) => pressKeyboardKey(event, key, onKeyPress)}
                 type="button"
               >
                 {key}
@@ -42,7 +52,7 @@ export function LatinKeyboard({
             showHint && nextKey === " " ? "keyboard-key-next" : ""
           }`}
           disabled={disabled}
-          onClick={() => onKeyPress(" ")}
+          onPointerDown={(event) => pressKeyboardKey(event, " ", onKeyPress)}
           type="button"
         >
           띄어쓰기
