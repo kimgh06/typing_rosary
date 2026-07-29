@@ -284,7 +284,12 @@ export function RosaryCanvas({ units, current }: RosaryCanvasProps) {
       const width = canvas.clientWidth;
       const height = canvas.clientHeight;
       const ratio = window.devicePixelRatio || 1;
-      if (canvas.width !== Math.round(width * ratio)) {
+      // 폭뿐 아니라 높이가 바뀌어도 버퍼를 다시 잡아야 한다
+      // (배경 모드 전환처럼 폭은 같고 높이만 변할 때 좌표계가 어긋나 확대돼 보였다).
+      if (
+        canvas.width !== Math.round(width * ratio) ||
+        canvas.height !== Math.round(height * ratio)
+      ) {
         canvas.width = Math.round(width * ratio);
         canvas.height = Math.round(height * ratio);
       }
