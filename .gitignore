@@ -10,3 +10,4 @@ coverage
 .playwright/
 .playwright-mcp/
 .env
+docs/rosary-auto-input-scripts.md
