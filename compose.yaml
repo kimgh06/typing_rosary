@@ -5,10 +5,6 @@ services:
       dockerfile: Dockerfile
     ports:
       - "${FRONTEND_PORT:-2390}:${FRONTEND_PORT:-2390}"
-    volumes:
-      - .:/app
-      - /app/node_modules
     environment:
-      CHOKIDAR_USEPOLLING: "true"
       FRONTEND_PORT: "${FRONTEND_PORT:-2390}"
-    command: corepack pnpm run dev:frontend
+      FRONTEND_ALLOWED_HOSTS: "${FRONTEND_ALLOWED_HOSTS:-rosarium.kimgh06.com}"

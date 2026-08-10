@@ -12,7 +12,7 @@ dev:
 up:
 	docker compose down
 	corepack pnpm run prepare:up -- $(SERVICES)
-	docker compose up -d $(SERVICES)
+	docker compose up -d --build $(SERVICES)
 
 logs:
 	corepack pnpm logs -- $(if $(FOLLOW),--follow,) $(SERVICES)
